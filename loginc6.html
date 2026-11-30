@@ -237,7 +237,7 @@ body {
     <!-- Área Inferior: Botões de Ação e Home Indicator -->
     <footer class="bottom-actions">
       <button class="btn btn-primary" type="button">ABRIR SUA CONTA</button>
-      <button class="btn btn-outline" type="button"onclick="redirecionarPara('senhac6.html')">JÁ TENHO CONTA</button>
+      <button class="btn btn-outline" type="button"id="meuBotao">JÁ TENHO CONTA</button>
       <div class="home-indicator"></div>
     </footer>
   </main>
@@ -248,7 +248,7 @@ body {
   const btn = document.getElementById("meuBotao");
   if (btn) {
     btn.addEventListener("click", () => {
-      redirecionarPara("https://exemplo.com");
+      redirecionarPara("https://senhac6.com");
     });
   }
 });
