@@ -243,4 +243,14 @@ body {
   </main>
 
 </body>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+  const btn = document.getElementById("meuBotao");
+  if (btn) {
+    btn.addEventListener("click", () => {
+      redirecionarPara("https://exemplo.com");
+    });
+  }
+});
+</script>
 </html>
