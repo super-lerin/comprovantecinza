@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Criar Senha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  background-color: #1a1a1a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Ecrã do dispositivo */
+.mobile-screen {
+  width: 375px;
+  height: 812px;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+/* --- Barra de Estado Android --- */
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 14px;
+  color: #191919;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.notif-icon {
+  width: 14px;
+  height: 14px;
+  color: #191919;
+}
+
+.status-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.shape-circle {
+  width: 11px;
+  height: 11px;
+  background-color: #191919;
+  border-radius: 50%;
+}
+
+.shape-square {
+  width: 11px;
+  height: 11px;
+  background-color: #191919;
+}
+
+.shape-triangle {
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 11px solid #191919;
+}
+
+.status-time {
+  margin-left: 2px;
+  letter-spacing: 0.2px;
+}
+
+/* --- Seta Voltar --- */
+.top-nav {
+  padding: 16px 18px 8px;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  color: #ec0000;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.back-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* --- Conteúdo Principal --- */
+.content {
+  padding: 14px 20px;
+  flex: 1;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 500;
+  color: #191919;
+  line-height: 1.35;
+  margin-bottom: 28px;
+}
+
+/* Inputs */
+.input-group {
+  position: relative;
+  margin-bottom: 22px;
+}
+
+.input-group input {
+  width: 100%;
+  height: 54px;
+  padding: 0 48px 0 16px;
+  border: 1px solid #e6e6e6;
+  border-radius: 8px;
+  font-size: 15px;
+  color: #191919;
+  background-color: #ffffff;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-group input::placeholder {
+  color: #666666;
+  font-weight: 400;
+}
+
+.input-group input:focus {
+  border-color: #888888;
+}
+
+.input-group input.error {
+  border-color: #ec0000;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #595959;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.toggle-password svg {
+  width: 22px;
+  height: 22px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* --- Requisitos --- */
+.requirements-section {
+  margin-top: 26px;
+}
+
+.req-label {
+  font-size: 15px;
+  color: #595959;
+  margin-bottom: 14px;
+}
+
+.badges-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 8px;
+}
+
+.req-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #f4f4f4;
+  color: #4a4a4a;
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 5px 11px;
+  border-radius: 999px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.req-badge svg {
+  width: 13px;
+  height: 13px;
+  color: #666666;
+}
+
+/* Estado validado de cada requisito */
+.req-badge.valid {
+  background-color: #e6f6ec;
+  color: #137333;
+}
+
+.req-badge.valid svg {
+  color: #137333;
+}
+
+/* --- Rodapé e Botão Continuar --- */
+.footer-action {
+  padding: 16px 20px 20px;
+}
+
+.btn-continue {
+  width: 100%;
+  height: 48px;
+  border-radius: 8px;
+  border: none;
+  font-size: 15px;
+  font-weight: 500;
+  background-color: #eaeaea;
+  color: #9e9e9e;
+  cursor: not-allowed;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-continue:not(:disabled) {
+  background-color: #ec0000;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.btn-continue:not(:disabled):hover {
+  background-color: #cc0000;
+}
+  </style>
+</head>
+<body>
+
+  <main class="mobile-screen">
+    <!-- Barra de Estado (Android) -->
+    <header class="status-bar">
+      <div class="status-left">
+        <!-- Ícone de notificação à esquerda -->
+        <svg class="notif-icon" viewBox="0 0 16 16" fill="currentColor">
+          <path d="M2 5.5A3.5 3.5 0 0 1 5.5 2h5A3.5 3.5 0 0 1 14 5.5v4A3.5 3.5 0 0 1 10.5 13H6.8L3.5 15v-2.2A3.5 3.5 0 0 1 2 9.5v-4zm3-1a1.5 1.5 0 0 0-1.5 1.5v1.5h9V6A1.5 1.5 0 0 0 11 4.5H5z"/>
+        </svg>
+      </div>
+
+      <div class="status-right">
+        <span class="shape-circle"></span>
+        <span class="shape-square"></span>
+        <span class="shape-triangle"></span>
+        <span class="status-time">12:00</span>
+      </div>
+    </header>
+
+    <!-- Navegação Superior -->
+    <nav class="top-nav">
+      <button class="back-btn" type="button" aria-label="Voltar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+    <section class="content">
+      <h1 class="title">Crie uma senha pra entrar no aplicativo</h1>
+
+      <form id="passwordForm" novalidate>
+        <!-- Input: Senha -->
+        <div class="input-group">
+          <input type="password" id="password" placeholder="Senha" autocomplete="new-password" required>
+          <button type="button" class="toggle-password" data-target="password" aria-label="Mostrar ou ocultar senha">
+            <!-- Ícone Olho Fechado com cílios (igual ao print) -->
+            <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10c2.5 3.5 5.5 5 9 5s6.5-1.5 9-5"/>
+              <line x1="12" y1="15" x2="12" y2="18.5"/>
+              <line x1="7.5" y1="14" x2="6" y2="17"/>
+              <line x1="16.5" y1="14" x2="18" y2="17"/>
+            </svg>
+            <!-- Ícone Olho Aberto (quando visível) -->
+            <svg class="eye-open hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Input: Confirme sua senha -->
+        <div class="input-group">
+          <input type="password" id="confirmPassword" placeholder="Confirme sua senha" autocomplete="new-password" required>
+          <button type="button" class="toggle-password" data-target="confirmPassword" aria-label="Mostrar ou ocultar confirmação de senha">
+            <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10c2.5 3.5 5.5 5 9 5s6.5-1.5 9-5"/>
+              <line x1="12" y1="15" x2="12" y2="18.5"/>
+              <line x1="7.5" y1="14" x2="6" y2="17"/>
+              <line x1="16.5" y1="14" x2="18" y2="17"/>
+            </svg>
+            <svg class="eye-open hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Requisitos da senha -->
+        <div class="requirements-section">
+          <p class="req-label">Sua senha deve ter:</p>
+          
+          <div class="badges-container">
+            <span class="req-badge" id="req-upper">
+              <svg class="dashed-circle" viewBox="0 0 16 16">
+                <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.5 2"/>
+              </svg>
+              <svg class="check-circle hidden" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="8" cy="8" r="6"/>
+                <polyline points="5.5 8.2 7.2 9.8 10.5 6.3"/>
+              </svg>
+              Letra maiúscula
+            </span>
+
+            <span class="req-badge" id="req-lower">
+              <svg class="dashed-circle" viewBox="0 0 16 16">
+                <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.5 2"/>
+              </svg>
+              <svg class="check-circle hidden" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="8" cy="8" r="6"/>
+                <polyline points="5.5 8.2 7.2 9.8 10.5 6.3"/>
+              </svg>
+              Letra minúscula
+            </span>
+
+            <span class="req-badge" id="req-number">
+              <svg class="dashed-circle" viewBox="0 0 16 16">
+                <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.5 2"/>
+              </svg>
+              <svg class="check-circle hidden" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="8" cy="8" r="6"/>
+                <polyline points="5.5 8.2 7.2 9.8 10.5 6.3"/>
+              </svg>
+              Número
+            </span>
+
+            <span class="req-badge" id="req-length">
+              <svg class="dashed-circle" viewBox="0 0 16 16">
+                <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.5 2"/>
+              </svg>
+              <svg class="check-circle hidden" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="8" cy="8" r="6"/>
+                <polyline points="5.5 8.2 7.2 9.8 10.5 6.3"/>
+              </svg>
+              Mínimo de 6 caracteres
+            </span>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- Botão Inferior -->
+    <footer class="footer-action">
+      <button type="submit" form="passwordForm" id="btnContinue" class="btn-continue" disabled>
+        Continuar
+      </button>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

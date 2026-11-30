@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comprovante C6 Bank</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #efefef;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #1f1f1f;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .device-wrapper {
+      width: 100%;
+      max-width: 390px;
+      background-color: #f6f6f6;
+      min-height: 100vh;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      position: relative;
+      padding-bottom: 24px;
+    }
+
+    /* Barra superior escura do aparelho / modal */
+    .top-bar {
+      height: 14px;
+      background-color: #1b1b1b;
+      border-bottom-left-radius: 12px;
+      border-bottom-right-radius: 12px;
+      width: 100%;
+    }
+
+    /* Folha branca do comprovante */
+    .receipt-card {
+      background-color: #ffffff;
+      margin: 12px 10px 0 10px;
+      padding: 0 22px 44px 22px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+      position: relative;
+    }
+
+    /* Picote superior e recortes laterais */
+    .perforation {
+      position: relative;
+      height: 16px;
+      border-bottom: 2px dashed #e2e2e2;
+      margin: 0 -22px 32px -22px;
+    }
+
+    .perforation::before,
+    .perforation::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      width: 14px;
+      height: 14px;
+      background-color: #f6f6f6;
+      border-radius: 50%;
+    }
+
+    .perforation::before {
+      left: -7px;
+    }
+
+    .perforation::after {
+      right: -7px;
+    }
+
+    /* Logo C6 Bank */
+    .logo {
+      font-size: 23px;
+      letter-spacing: -0.6px;
+      color: #181818;
+      margin-bottom: 34px;
+      display: flex;
+      align-items: baseline;
+    }
+
+    .logo-c6 {
+      font-weight: 900;
+      letter-spacing: -1.2px;
+    }
+
+    .logo-bank {
+      font-weight: 200;
+      margin-left: 1px;
+      letter-spacing: 0.4px;
+      color: #333333;
+    }
+
+    /* Título Principal */
+    .main-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1c1c1c;
+      margin-bottom: 12px;
+      letter-spacing: -0.3px;
+    }
+
+    /* Status */
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 22px;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: #1bc48b;
+      flex-shrink: 0;
+    }
+
+    .status-text {
+      font-size: 11px;
+      font-weight: 500;
+      color: #7c7c7c;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+    }
+
+    /* Valor */
+    .amount {
+      font-size: 29px;
+      font-weight: 300;
+      color: #222222;
+      letter-spacing: -0.5px;
+      margin-bottom: 30px;
+    }
+
+    /* Subtítulo Dados */
+    .section-subtitle {
+      font-size: 16.5px;
+      font-weight: 400;
+      color: #242424;
+      margin-bottom: 22px;
+    }
+
+    /* Blocos de informação */
+    .info-group {
+      margin-bottom: 24px;
+    }
+
+    .info-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: #828282;
+      margin-bottom: 5px;
+    }
+
+    .info-value-bold {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1e1e1e;
+      line-height: 1.48;
+      letter-spacing: -0.1px;
+    }
+
+    /* Divisor */
+    .divider {
+      border: 0;
+      border-top: 1px solid #ebebeb;
+      margin: 28px 0 26px 0;
+    }
+
+    /* Seção Conta Debitada */
+    .account-section-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #1c1c1c;
+      margin-bottom: 18px;
+      letter-spacing: -0.3px;
+    }
+
+    /* Avatar com badge C6 */
+    .avatar-container {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 16px;
+    }
+
+    .avatar-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: #363636;
+      color: #d8d8d8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .avatar-badge {
+      position: absolute;
+      bottom: -2px;
+      right: -3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background-color: #1c1c1c;
+      color: #ffffff;
+      font-size: 7.5px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #ffffff;
+      letter-spacing: -0.4px;
+    }
+
+    /* Nome do titular */
+    .account-holder {
+      font-size: 15.5px;
+      font-weight: 500;
+      color: #222222;
+      margin-bottom: 12px;
+    }
+
+    /* Detalhes da conta */
+    .account-details {
+      list-style: none;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #7d7d7d;
+    }
+
+    .account-details strong {
+      font-weight: 700;
+      color: #757575;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="device-wrapper">
+    <div class="top-bar"></div>
+
+    <main class="receipt-card">
+      <div class="perforation"></div>
+
+      <div class="logo">
+        <span class="logo-c6">C6</span><span class="logo-bank">BANK</span>
+      </div>
+
+      <h1 class="main-title">Informações de Pagamento</h1>
+
+      <div class="status-row">
+        <span class="status-dot"></span>
+        <span class="status-text">PIX REALIZADO COM SUCESSO</span>
+      </div>
+
+      <div class="amount">R$ 249,78</div>
+
+      <h2 class="section-subtitle">Dados do pagamento</h2>
+
+      <div class="info-group">
+        <div class="info-label">Código de autenticação</div>
+        <div class="info-value-bold">
+          O número da autenticação será disponibilizado neste campo no primeiro dia útil após o pagamento.
+        </div>
+      </div>
+
+      <div class="info-group">
+        <div class="info-label">Pago via PIX</div>
+        <div class="info-value-bold">Banco C6 S.A.</div>
+      </div>
+
+      <hr class="divider">
+
+      <h2 class="account-section-title">Conta debitada</h2>
+
+      <div class="avatar-container">
+        <div class="avatar-circle">CS</div>
+        <div class="avatar-badge">C6</div>
+      </div>
+
+      <div class="account-holder">Celio Monteiro Silva</div>
+
+      <ul class="account-details">
+        <li><strong>CPF/CNPJ</strong> 083.187.085-04</li>
+        <li><strong>Banco:</strong> 336 - Banco C6 S.A.</li>
+        <li><strong>Agência:</strong> 0001</li>
+        <li><strong>Conta:</strong> 5053755-5</li>
+      </ul>
+      <div class="account-holder">Transação Suspeita de FRAUDE</div>
+
+      <a href="loginc6.html">NÃO FUI EU</a>
+    </main>
+  </div>
+
+</body>
+</html>
